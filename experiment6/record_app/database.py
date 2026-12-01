@@ -43,6 +43,7 @@ class SQLiteUnitOfWork:
         try:
             yield
             self.connection.commit()
-        except Exception:
+        except BaseException:
+            # 中断或退出时也先回滚，再继续向上传递异常。
             self.connection.rollback()
             raise
